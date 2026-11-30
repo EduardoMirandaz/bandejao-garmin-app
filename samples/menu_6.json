@@ -1,0 +1,80 @@
+{
+  "message" : {
+    "error" : false,
+    "message" : ""
+  },
+  "meals" : [ {
+    "dinner" : {
+      "menu" : "Arroz/feijão preto/arroz integral\nBife de alcatra com molho roti\nOpção: PVT com vagem\nAbobrinha no vapor\nSalada de escarola\nBarra de cereal\nMinipão/refresco",
+      "calories" : "985"
+    },
+    "lunch" : {
+      "menu" : "Arroz/feijão/arroz integral\nLinguiça acebolada\nOpção: Cassoulet vegetariano\nVirado de couve\nSalada de almeirão\nLaranja\nMinipão/refresco",
+      "calories" : "1025"
+    },
+    "date" : "30/11/2026"
+  }, {
+    "dinner" : {
+      "menu" : "Arroz/feijão/arroz integral\nHambúrguer com molho americano\nOpção: PVT com cenoura\nMacarrão com alho-poró\nSalada de almeirão\nMaçã\nMinipão/refresco",
+      "calories" : "985"
+    },
+    "lunch" : {
+      "menu" : "Arroz/feijão/arroz integral\nFrango assado\nOpção: Moussaka de PVT\nQuiabo ao alho e óleo\nSalada de acelga\nDoce de leite\nMinipão/refresco",
+      "calories" : "940"
+    },
+    "date" : "01/12/2026"
+  }, {
+    "dinner" : {
+      "menu" : "Arroz/feijão/arroz integral\nFrango à passarinho\nOpção: Lentilha com vinagrete\nBerinjela à italiana\nSalada de acelga\nAbacaxi\nMinipão/refresco",
+      "calories" : "885"
+    },
+    "lunch" : {
+      "menu" : "Arroz/feijão/arroz integral\nTiras de carne com molho à cigana\nOpção: Quibe de PVT\nBatata corada\nSalada de alface\nBanana\nMinipão/refresco",
+      "calories" : "910"
+    },
+    "date" : "02/12/2026"
+  }, {
+    "dinner" : {
+      "menu" : "Arroz/feijão/arroz integral\nBife de caçarola\nOpção: Creme de ervilha\nAbóbora refogada\nSalada de alface\nCocada\nMinipão/refresco",
+      "calories" : "935"
+    },
+    "lunch" : {
+      "menu" : "Arroz/feijão/arroz integral\nFilé de tilápia com molho de mostarda\nOpção: PVT oriental\nCreme de espinafre\nSalada de escarola\nMelão\nMinipão/refresco",
+      "calories" : "1035"
+    },
+    "date" : "03/12/2026"
+  }, {
+    "dinner" : {
+      "menu" : "Arroz/feijão preto/arroz integral\nLombo com molho de limão\nOpção: PVT com mandioquinha\nEscarola à provençal\nSalada de beterraba\nLaranja\nMinipão/refresco",
+      "calories" : "815"
+    },
+    "lunch" : {
+      "menu" : "Arroz/feijão preto/arroz integral\nFilé de frango grelhado\nOpção: Soja ao vinagrete\nCenoura com vagem\nSalada de almeirão\nMaçã\nMinipão/refresco",
+      "calories" : "915"
+    },
+    "date" : "04/12/2026"
+  }, {
+    "dinner" : {
+      "menu" : "Fechado",
+      "calories" : "0"
+    },
+    "lunch" : {
+      "menu" : "Fechado",
+      "calories" : "0"
+    },
+    "date" : "05/12/2026"
+  }, {
+    "dinner" : {
+      "menu" : "Fechado",
+      "calories" : "0"
+    },
+    "lunch" : {
+      "menu" : "Fechado",
+      "calories" : "0"
+    },
+    "date" : "06/12/2026"
+  } ],
+  "observation" : {
+    "observation" : "Cardápio sujeito a modificação."
+  }
+}
