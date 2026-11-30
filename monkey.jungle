@@ -1,0 +1,5 @@
+project.manifest = manifest.xml
+
+# The vívoactive HR (Connect IQ 2.4) has no glance support:
+# drop everything annotated with :glanceUi when building for it.
+vivoactive_hr.excludeAnnotations = $(vivoactive_hr.excludeAnnotations);glanceUi

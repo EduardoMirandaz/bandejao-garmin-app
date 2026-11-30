@@ -1,0 +1,4 @@
+<properties>
+    <!-- USP restaurant id, see docs/api.md. Default: Central (Butantã). -->
+    <property id="restaurantId" type="number">6</property>
+</properties>

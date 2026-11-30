@@ -1,0 +1,24 @@
+<settings>
+    <setting propertyKey="@Properties.restaurantId" title="@Strings.RestaurantTitle">
+        <settingConfig type="list">
+            <listEntry value="6">@Strings.R6</listEntry>
+            <listEntry value="7">@Strings.R7</listEntry>
+            <listEntry value="8">@Strings.R8</listEntry>
+            <listEntry value="9">@Strings.R9</listEntry>
+            <listEntry value="12">@Strings.R12</listEntry>
+            <listEntry value="11">@Strings.R11</listEntry>
+            <listEntry value="18">@Strings.R18</listEntry>
+            <listEntry value="14">@Strings.R14</listEntry>
+            <listEntry value="13">@Strings.R13</listEntry>
+            <listEntry value="20">@Strings.R20</listEntry>
+            <listEntry value="1">@Strings.R1</listEntry>
+            <listEntry value="5">@Strings.R5</listEntry>
+            <listEntry value="4">@Strings.R4</listEntry>
+            <listEntry value="2">@Strings.R2</listEntry>
+            <listEntry value="3">@Strings.R3</listEntry>
+            <listEntry value="19">@Strings.R19</listEntry>
+            <listEntry value="17">@Strings.R17</listEntry>
+            <listEntry value="23">@Strings.R23</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
