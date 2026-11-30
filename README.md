@@ -39,22 +39,45 @@ works and alerts a Discord channel if it doesn't. Details and trade-offs are in
 
 ## Development
 
-Requirements: [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/),
-VS Code with the *Monkey C* extension, and Java 17+.
+Requirements: [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
+(SDK 9.x), VS Code with the *Monkey C* extension, Java 17+, and a developer key
+at `~/.Garmin/developer_key` (or pass `KEY=...`).
 
 ```bash
-# Check the USP API by hand
-python3 scripts/healthcheck.py
+make build                       # compile for the default device (vivoactive5)
+make run                         # build and open in the simulator
+make test                        # run the unit tests in the simulator
+make run DEVICE=vivoactive_hr    # any device from manifest.xml
+make package                     # signed .iq for the Connect IQ Store
+
+python3 scripts/healthcheck.py   # check the USP API by hand
 ```
+
+In the simulator, use **Simulation → Background Events → Temporal Event** to
+trigger the background refresh, and **File → Edit Persistent Storage → Edit
+Application.Properties** to switch restaurants.
+
+### Source overview
+
+| File | Role |
+|---|---|
+| [MenuModel.mc](source/MenuModel.mc) | Parsing, caching and "which meal now?" logic (shared by every part of the app) |
+| [MenuFetcher.mc](source/MenuFetcher.mc) | HTTP call to the USP API |
+| [BandejaoServiceDelegate.mc](source/BandejaoServiceDelegate.mc) | Background refresh every 6 h |
+| [GlanceView.mc](source/GlanceView.mc) | Glance: next meal + main dish |
+| [MenuView.mc](source/MenuView.mc) | Full menu, swipe through the week |
+| [MenuModelTest.mc](source/MenuModelTest.mc) | Unit tests |
 
 ## Roadmap
 
 - [x] Validate the USP API and record sample responses
 - [x] API health monitoring with a Discord alert
-- [ ] Connect IQ project scaffold (widget + glance)
-- [ ] Fetch, parse and cache the menu
-- [ ] Restaurant picker in app settings
-- [ ] Unit tests (Monkey C `(:test)`)
+- [x] Connect IQ project (widget + glance; vívoactive 5/6 and HR)
+- [x] Fetch, parse and cache the menu (background + on open)
+- [x] Restaurant picker in app settings
+- [x] Unit tests (Monkey C `(:test)`)
+- [ ] Test on a real watch
+- [ ] Add more devices (Forerunner, Fenix, Venu)
 - [ ] Beta release on the Connect IQ Store
 
 ## Disclaimer
