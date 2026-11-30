@@ -78,8 +78,8 @@ module MenuModel {
             }
             days.add([
                 key,
-                field(meal["lunch"], "menu"),
-                field(meal["dinner"], "menu"),
+                cleanMenu(field(meal["lunch"], "menu")),
+                cleanMenu(field(meal["dinner"], "menu")),
                 field(meal["lunch"], "calories"),
                 field(meal["dinner"], "calories")
             ]);
@@ -107,6 +107,31 @@ module MenuModel {
 
     function todayKey() as Number {
         return dateKey(Time.now());
+    }
+
+    //! The day after the given yyyymmdd key.
+    function nextDayKey(key as Number) as Number {
+        var noon = Gregorian.moment({
+            :year => key / 10000, :month => key / 100 % 100, :day => key % 100, :hour => 12
+        });
+        return dateKey(noon.add(new Time.Duration(Gregorian.SECONDS_PER_DAY)));
+    }
+
+    const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+    //! "Hoje", "Amanhã" or the weekday ("Qua") for a yyyymmdd key.
+    function dayLabel(key as Number, today as Number) as String {
+        if (key == today) {
+            return "Hoje";
+        }
+        if (key == nextDayKey(today)) {
+            return "Amanhã";
+        }
+        var noon = Gregorian.moment({
+            :year => key / 10000, :month => key / 100 % 100, :day => key % 100, :hour => 12
+        });
+        // FORMAT_SHORT day_of_week: 1 = Sunday ... 7 = Saturday
+        return WEEKDAYS[(Gregorian.info(noon, Time.FORMAT_SHORT).day_of_week as Number) - 1];
     }
 
     function currentHour() as Number {
@@ -184,9 +209,73 @@ module MenuModel {
         return parts;
     }
 
-    //! The API lists "Arroz/feijão..." first; the main dish is the 2nd line.
+    //! Trims spaces and stray "/" separators from both ends of a line
+    //! (some campuses end every line with "/").
+    function trim(text as String) as String {
+        var chars = text.toCharArray();
+        var start = 0;
+        var end = chars.size();
+        while (start < end && (chars[start] == ' ' || chars[start] == '/' || chars[start] == '\t')) {
+            start++;
+        }
+        while (end > start && (chars[end - 1] == ' ' || chars[end - 1] == '/' || chars[end - 1] == '\t')) {
+            end--;
+        }
+        return text.substring(start, end) as String;
+    }
+
+    //! Normalizes a menu: trimmed lines, no blank lines. "Fechado" (any case)
+    //! means the restaurant is closed, which we store as null.
+    function cleanMenu(menu as String?) as String? {
+        if (menu == null) {
+            return null;
+        }
+        var lines = split(menu, "\n");
+        var result = "";
+        for (var i = 0; i < lines.size(); i++) {
+            var line = trim(lines[i]);
+            if (line.length() > 0) {
+                result += (result.length() > 0 ? "\n" : "") + line;
+            }
+        }
+        if (result.length() == 0 || result.toLower().equals("fechado")) {
+            return null;
+        }
+        return result;
+    }
+
+    //! Length of a leading "Label:" (including the colon) in a dish line, or 0.
+    //! "Opção: PVT com vagem" -> 6. Long prefixes aren't labels, they're food
+    //! that happens to contain a colon.
+    function labelLength(line as String) as Number {
+        var colon = line.find(":");
+        return colon != null && colon > 0 && colon <= 30 ? colon + 1 : 0;
+    }
+
+    //! Best guess of the main dish. Each campus formats menus differently:
+    //!   "Arroz/feijão\nFrango assado..."            (Butantã)
+    //!   "Arroz/Feijão\nSaladas: Diversas\nLasanha"  (São Carlos)
+    //!   "Acompanhamentos: ...\nPrato principal: Lombo" (Piracicaba)
+    //!   "Carne Louca\n...\nArroz / Feijão"           (Ribeirão Preto)
+    //! So: an explicit "Prato principal:" wins; otherwise the first line that
+    //! isn't rice/beans, salad or a side-dish header.
     function mainDish(menu as String) as String {
         var lines = split(menu, "\n");
-        return lines.size() > 1 ? lines[1] : lines[0];
+        for (var i = 0; i < lines.size(); i++) {
+            var lower = lines[i].toLower();
+            if (lower.find("prato principal") == 0) {
+                var colon = lines[i].find(":");
+                return colon == null ? lines[i]
+                    : trim(lines[i].substring(colon + 1, lines[i].length()) as String);
+            }
+        }
+        for (var i = 0; i < lines.size(); i++) {
+            var lower = lines[i].toLower();
+            if (lower.find("arroz") == null && lower.find("salada") != 0 &&
+                    lower.find("acompanhamento") != 0) {
+                return lines[i];
+            }
+        }
+        return lines[0];
     }
 }
