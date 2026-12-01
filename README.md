@@ -3,15 +3,29 @@
 A Garmin Connect IQ widget that shows today's menu for your favorite
 University of São Paulo (USP) restaurant ("bandejão") right on your wrist.
 
-> 🚧 Work in progress. See the [roadmap](#roadmap).
+<!-- TODO: add the Connect IQ Store link after approval -->
+**[Get it on the Connect IQ Store](https://apps.garmin.com/)** · App language: Portuguese
 
-## Features (planned)
+## Features
 
 - **Glance view**: today's main dish for lunch or dinner, depending on the time.
 - **Full view**: complete lunch and dinner menu, with calories.
-- **Configurable restaurant**: pick any of the 21 USP restaurants across 10
-  campuses in the Garmin Connect phone app.
+- **Configurable restaurant**: pick any of the 18 USP restaurants across 10
+  campuses on the watch (long-press / MENU) or in the Garmin Connect phone app.
 - **Offline-friendly**: the weekly menu is fetched in the background and cached.
+
+## Supported devices
+
+67 watches with Connect IQ 3.1+, chosen from the most common Garmin models in Brazil:
+
+| Family | Models |
+|---|---|
+| Forerunner | 55, 70, 165/165M, 170/170M, 245/245M, 255 (all), 265/265S, 570, 645/645M, 745, 935, 945/945 LTE, 955, 965, 970 |
+| vívoactive | 3/3M/3M LTE, 4/4S, 5, 6 |
+| Venu | Venu, Venu 2/2S/2 Plus, Venu 3/3S, Venu 4, Venu Sq/Sq Music, Venu Sq 2/Sq 2 Music, Venu X1 |
+| fēnix / epix | fēnix 6, 7 and 8 (all sizes), epix Gen 2 / Pro |
+
+The full list is in [manifest.xml](manifest.xml).
 
 ## How it works
 
@@ -44,11 +58,11 @@ Requirements: [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
 at `~/.Garmin/developer_key` (or pass `KEY=...`).
 
 ```bash
-make build                       # compile for the default device (vivoactive5)
+make build                       # compile for the default device (fr165)
 make run                         # build and open in the simulator
 make test                        # run the unit tests in the simulator
-make run DEVICE=vivoactive_hr    # any device from manifest.xml
-make package                     # signed .iq for the Connect IQ Store
+make run DEVICE=vivoactive5      # any device from manifest.xml
+make package                     # signed .iq for every device, for the Connect IQ Store
 
 python3 scripts/healthcheck.py   # check the USP API by hand
 ```
@@ -66,19 +80,32 @@ Application.Properties** to switch restaurants.
 | [BandejaoServiceDelegate.mc](source/BandejaoServiceDelegate.mc) | Background refresh every 6 h |
 | [GlanceView.mc](source/GlanceView.mc) | Glance: next meal + main dish |
 | [MenuView.mc](source/MenuView.mc) | Full menu, swipe through the week |
+| [RestaurantPicker.mc](source/RestaurantPicker.mc) | In-app restaurant picker |
 | [MenuModelTest.mc](source/MenuModelTest.mc) | Unit tests |
 
 ## Roadmap
 
 - [x] Validate the USP API and record sample responses
 - [x] API health monitoring with a Discord alert
-- [x] Connect IQ project (widget + glance; vívoactive 5/6 and HR)
+- [x] Connect IQ project (widget + glance; Forerunner 165, vívoactive 5/6)
+- [x] In-app restaurant picker (long-press / MENU)
 - [x] Fetch, parse and cache the menu (background + on open)
 - [x] Restaurant picker in app settings
 - [x] Unit tests (Monkey C `(:test)`)
-- [ ] Test on a real watch
-- [ ] Add more devices (Forerunner, Fenix, Venu)
-- [ ] Beta release on the Connect IQ Store
+- [x] Support the most popular watches in Brazil (Forerunner, vívoactive, Venu, fēnix, epix)
+- [x] Release on the Connect IQ Store
+- [ ] Instinct support (monochrome screens need their own layout)
+
+## Releasing
+
+1. `make package` → `bin/BandejaoUSP.iq`
+2. Upload it at [apps.garmin.com/developer](https://apps.garmin.com/developer/upload)
+   (use the same developer key for every version, or updates will be rejected).
+3. Tag the release: `git tag -a vX.Y.Z -m "..." && git push --tags`
+
+## License
+
+[MIT](LICENSE)
 
 ## Disclaimer
 
