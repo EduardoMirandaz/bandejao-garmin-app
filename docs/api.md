@@ -56,6 +56,24 @@ Notes:
 - `date` uses the `dd/mm/yyyy` format. Dishes in `menu` are separated by `\n`.
 - `calories` can be `null`. `menu` is empty when the restaurant is closed.
 
+## Menu formats differ by campus
+
+The `menu` text is typed by each restaurant, so the structure varies
+(checked on 01/12/2026):
+
+| Restaurant | Shape |
+|---|---|
+| Butantã, Direito, Medicina | `Arroz/feijão…` first, main dish on line 2, then `Opção: …` |
+| São Carlos | `Saladas: Diversas/` comes before the main dish, and every line ends in `/` |
+| Piracicaba | Labeled lines: `Prato principal: …`, `Opção Vegetariana: …` |
+| Ribeirão Preto | Main dish first, `Arroz / Feijão` near the end, calories inside the text |
+| Closed | `Fechado` / `FECHADO` instead of a menu |
+
+The app normalizes this in `MenuModel.cleanMenu()` (trim lines, drop `/`,
+treat "fechado" as closed) and `MenuModel.mainDish()` (an explicit
+"Prato principal" wins; otherwise the first line that isn't rice/beans,
+salad or a side-dish header). Each format has a unit test.
+
 ## Errors
 
 | Situation | Response |

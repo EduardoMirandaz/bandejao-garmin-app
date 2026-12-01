@@ -6,7 +6,7 @@ import Toybox.WatchUi;
 //!   ALMOÇO
 //!   Linguiça acebolada
 //! Reads only from the cache; the background service keeps it up to date.
-(:glance, :glanceUi)
+(:glance)
 class BandejaoGlanceView extends WatchUi.GlanceView {
     function initialize() {
         GlanceView.initialize();

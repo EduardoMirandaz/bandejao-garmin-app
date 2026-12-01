@@ -1,14 +1,17 @@
 <strings>
     <string id="AppName" scope="glance">Bandejão USP</string>
-    <string id="Lunch" scope="glance">Lunch</string>
-    <string id="Dinner" scope="glance">Dinner</string>
-    <string id="Loading">Loading menu…</string>
-    <string id="NoMenu" scope="glance">No menu for this meal</string>
-    <string id="NoData">No menu yet.
-Connect your phone.</string>
-    <string id="Offline">Offline – showing saved menu</string>
-    <string id="RestaurantTitle">Restaurant</string>
+    <string id="Lunch" scope="glance">Almoço</string>
+    <string id="Dinner" scope="glance">Jantar</string>
+    <string id="Loading">Carregando…</string>
+    <string id="NoMenu" scope="glance">Sem cardápio nesta refeição</string>
+    <string id="NoData">Ainda sem cardápio.
+Conecte o celular.</string>
+    <string id="Offline">Offline – cardápio salvo</string>
+    <string id="RestaurantTitle">Restaurante</string>
+    <string id="PickHint">Segure o dedo na tela
+para trocar o restaurante</string>
     <string id="Kcal">kcal</string>
+    <string id="KcalUnknown">kcal não informado</string>
 
     <!-- Restaurant names (USP API ids) -->
     <string id="R6">Central (Butantã)</string>

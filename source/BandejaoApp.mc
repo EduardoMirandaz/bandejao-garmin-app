@@ -20,7 +20,6 @@ class BandejaoApp extends Application.AppBase {
         return [view, new MenuDelegate(view)];
     }
 
-    (:glanceUi)
     function getGlanceView() as [WatchUi.GlanceView] or [WatchUi.GlanceView, WatchUi.GlanceViewDelegate] or Null {
         scheduleRefresh();
         return [new BandejaoGlanceView()];
