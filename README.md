@@ -1,10 +1,10 @@
-# Bandejão USP for Garmin
+# Bandejão USP for Garmin Devices
 
 A Garmin Connect IQ widget that shows today's menu for your favorite
 University of São Paulo (USP) restaurant ("bandejão") right on your wrist.
 
 <!-- TODO: add the Connect IQ Store link after approval -->
-**[Get it on the Connect IQ Store](https://apps.garmin.com/)** · App language: Portuguese
+**[Get it on the Connect IQ Store](https://apps.garmin.com/)** · App language: PT-BR / English 
 
 ## Features
 
@@ -100,8 +100,8 @@ Application.Properties** to switch restaurants.
 
 1. `make package` → `bin/BandejaoUSP.iq`
 2. Upload it at [apps.garmin.com/developer](https://apps.garmin.com/developer/upload)
-   (use the same developer key for every version, or updates will be rejected).
-3. Tag the release: `git tag -a vX.Y.Z -m "..." && git push --tags`
+   (we should use the same developer key for every version (already had problems with this on the past!!!)).
+3. Tag the release: `git tag -a vX.Y.Z -m "..." && git push --tags` :)
 
 ## License
 
@@ -109,7 +109,6 @@ Application.Properties** to switch restaurants.
 
 ## Disclaimer
 
-This is an unofficial student project. It is not affiliated with USP.
+This project is not affiliated with USP.
 Menu data belongs to USP / SAS (Superintendência de Assistência Social).
-API details come from the community work at
-[JopiterApp/USP-Restaurant-API](https://github.com/JopiterApp/USP-Restaurant-API).
+API details come from the community work at [JopiterApp/USP-Restaurant-API](https://github.com/JopiterApp/USP-Restaurant-API).
